@@ -1062,9 +1062,11 @@
             saveStorage();
             renderStatsAndGuests();
           }
+        } else {
+          console.warn('Supabase fetch failed:', res.status, await res.text());
         }
       } catch (err) {
-        console.warn('Supabase fetch fallback to local storage:', err);
+        console.warn('Supabase fetch network error:', err);
       }
     }
 
@@ -1267,7 +1269,7 @@
       // Sync to Supabase if configured
       if (SUPABASE_CONFIG.url && SUPABASE_CONFIG.key) {
         try {
-          await fetch(`${SUPABASE_CONFIG.url}/rsvps`, {
+          const res = await fetch(`${SUPABASE_CONFIG.url}/rsvps`, {
             method: 'POST',
             headers: {
               'apikey': SUPABASE_CONFIG.key,
@@ -1277,9 +1279,15 @@
             },
             body: JSON.stringify(record)
           });
-          fetchLiveRSVPs();
+          if (!res.ok) {
+            const errData = await res.text();
+            console.error('Supabase insert failed:', res.status, errData);
+            showToast(`Cloud sync error (${res.status}). Check RLS/table settings.`, "⚠️");
+          } else {
+            fetchLiveRSVPs();
+          }
         } catch (err) {
-          console.warn('Supabase post error', err);
+          console.warn('Supabase post network error:', err);
         }
       }
     }
