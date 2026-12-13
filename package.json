@@ -1,0 +1,18 @@
+{
+  "name": "kerry-community-connect",
+  "version": "1.0.0",
+  "description": "Kerry Parivar Adhyatmika Samithi - Ayyappa Pooja & Padi Pooja 2027 RSVP App",
+  "main": "rsvp-logic.js",
+  "scripts": {
+    "test": "node --test test/rsvp-logic.test.js"
+  },
+  "keywords": [
+    "kerry",
+    "rsvp",
+    "ayyappa-pooja",
+    "community-connect",
+    "whatsapp"
+  ],
+  "author": "anjujohn11",
+  "license": "ISC"
+}

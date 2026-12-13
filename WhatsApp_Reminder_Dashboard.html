@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayyappa Pooja 2027 — WhatsApp RSVP &amp; Update Dashboard (Kerry Parivar)</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card-bg: #ffffff;
+    --text-primary: #1c1c1e;
+    --text-secondary: #6c757d;
+    --border: #e2e4e8;
+    --wa-green: #25D366;
+    --wa-dark: #128C7E;
+    --wa-hover: #1ebd5a;
+    --badge-bg: #eef1f4;
+    --accent: #b8861d;
+    --accent-light: #fef3c7;
+    --yes-green: #10B981;
+    --yes-bg: #ECFDF5;
+    --no-red: #EF4444;
+    --no-bg: #FEF2F2;
+    --maybe-yellow: #F59E0B;
+    --maybe-bg: #FFFBEB;
+    --shadow: 0 4px 16px rgba(0,0,0,0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121214;
+      --card-bg: #1c1c1e;
+      --text-primary: #f2f2f7;
+      --text-secondary: #a1a1a6;
+      --border: #2c2c2e;
+      --badge-bg: #2c2c2e;
+      --yes-bg: #064E3B;
+      --no-bg: #7F1D1D;
+      --maybe-bg: #78350F;
+      --accent-light: #3b2808;
+      --shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--text-primary); padding: 24px; max-width: 1180px; margin: 0 auto; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  
+  /* Header */
+  header { margin-bottom: 24px; text-align: center; }
+  .event-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-light); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  header h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; }
+  header p { color: var(--text-secondary); font-size: 15px; max-width: 680px; margin: 0 auto; }
+  .header-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 14px; font-size: 13.5px; font-weight: 600; }
+  .header-meta span { display: inline-flex; align-items: center; gap: 6px; background: var(--card-bg); padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  
+  .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 20px; box-shadow: var(--shadow); }
+  
+  /* Stats Row */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .stat-box { background: var(--badge-bg); padding: 14px 12px; border-radius: 12px; text-align: center; border: 1px solid transparent; }
+  .stat-box.highlight { border-color: rgba(37, 211, 102, 0.4); background: var(--yes-bg); }
+  .stat-num { font-size: 26px; font-weight: 800; color: var(--wa-dark); line-height: 1.1; }
+  .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+  
+  .progress-wrap { margin-top: 16px; }
+  .progress-header { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .progress-bar-bg { background: var(--border); height: 12px; border-radius: 6px; overflow: hidden; }
+  .progress-bar-fill { background: linear-gradient(90deg, var(--wa-dark), var(--wa-green)); height: 100%; width: 0%; transition: width 0.3s ease; }
+  
+  /* Message Template Panel */
+  .template-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .preset-btn {
+    padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text-primary); font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .preset-btn:hover { background: var(--border); }
+  .preset-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  
+  .template-box textarea {
+    width: 100%; min-height: 110px; padding: 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text-primary); font-size: 14px; line-height: 1.5; resize: vertical;
+  }
+  .template-hint { font-size: 12px; color: var(--text-secondary); margin-top: 6px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .template-hint code { background: var(--badge-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 11px; }
+  
+  /* WhatsApp Bubble Preview */
+  .preview-card {
+    margin-top: 14px; padding: 14px; background: var(--bg); border-radius: 10px; border: 1px dashed var(--border);
+  }
+  .preview-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .wa-bubble {
+    background: #dcf8c6; color: #000; padding: 12px 16px; border-radius: 12px 12px 2px 12px; max-width: 90%;
+    margin-left: auto; font-size: 13.5px; line-height: 1.45; box-shadow: 0 1px 2px rgba(0,0,0,0.1); white-space: pre-wrap; word-break: break-word;
+  }
+  @media (prefers-color-scheme: dark) {
+    .wa-bubble { background: #054740; color: #e9edef; }
+  }
+  
+  /* Settings & Next Action */
+  .mode-selector {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
+    font-size: 13px; font-weight: 500; justify-content: space-between;
+  }
+  .mode-selector label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .btn-next-unsent {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--wa-green), var(--wa-dark)); color: #fff; border: none;
+    font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-next-unsent:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37,211,102,0.4); }
+  
+  /* Controls / Search / Filter */
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .search-input { flex: 1; min-width: 260px; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-primary); font-size: 14px; }
+  .search-input:focus { outline: none; border-color: var(--wa-green); box-shadow: 0 0 0 2px rgba(37,211,102,0.2); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-btn { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-primary); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .filter-btn.active { background: var(--wa-dark); color: #fff; border-color: var(--wa-dark); }
+  
+  .utility-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-bottom: 14px; }
+  .util-btn {
+    padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg);
+    color: var(--text-primary); font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .util-btn:hover { background: var(--badge-bg); }
+  
+  /* Contact List */
+  .contact-list { display: flex; flex-direction: column; gap: 10px; }
+  .contact-row {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center;
+    padding: 14px 20px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg);
+    transition: all 0.2s;
+  }
+  @media (max-width: 860px) {
+    .contact-row { grid-template-columns: 1fr; gap: 12px; }
+  }
+  
+  .contact-row.status-yes { border-left: 5px solid var(--yes-green); }
+  .contact-row.status-maybe { border-left: 5px solid var(--maybe-yellow); background: var(--maybe-bg); }
+  .contact-row.is-sent { opacity: 0.85; background: var(--badge-bg); }
+  .contact-row.is-sent .btn-wa { background: #4a5568; }
+  .contact-row.is-sent .btn-wa:hover { background: #2d3748; }
+  
+  .contact-info { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #f5c042, #b8861d);
+    color: #fff; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 3px; }
+  .contact-name { font-weight: 700; font-size: 15.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .contact-phone { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+  
+  .badge-headcount {
+    background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 12px; font-size: 11.5px; font-weight: 700;
+  }
+  @media (prefers-color-scheme: dark) {
+    .badge-headcount { background: #075985; color: #e0f2fe; }
+  }
+  
+  .badge-sent {
+    background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  
+  .badge-pending {
+    background: #f1f5f9; color: #475569; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600;
+  }
+  
+  .contact-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px;
+    background: var(--wa-green); color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 700;
+    border: none; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  }
+  .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
+  .btn-toggle {
+    background: transparent; border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px;
+    cursor: pointer; font-size: 12px; color: var(--text-secondary); font-weight: 600; white-space: nowrap;
+  }
+  .btn-toggle:hover { background: var(--border); color: var(--text-primary); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="event-badge">🛕 Kerry Parivar Adhyatmika Samithi</div>
+  <h1>Ayyappa Pooja 2027 — WhatsApp Update Dashboard</h1>
+  <p>Send direct, personalized WhatsApp updates with official event location, program timing, Google Maps directions, and headcount verification to attendees.</p>
+  <div class="header-meta">
+    <span>📅 <strong>Friday, 8th January 2027</strong></span>
+    <span>⏰ <strong>6:30 PM Onwards</strong></span>
+    <span>📍 <strong>Kielduff Community Centre, Co. Kerry</strong></span>
+    <span>📮 <strong>Eircode: V92 K061</strong></span>
+    <span style="color: var(--wa-dark);">🍽️ <strong>Annadanam: ~9:15 PM</strong></span>
+  </div>
+</header>
+
+<!-- Statistics Row -->
+<div class="card">
+  <div class="stats-grid">
+    <div class="stat-box highlight">
+      <div class="stat-num" id="stat-confirmed-rsvps">0</div>
+      <div class="stat-label">Confirmed RSVPs</div>
+    </div>
+    <div class="stat-box highlight">
+      <div class="stat-num" id="stat-headcount">0</div>
+      <div class="stat-label">Confirmed Headcount</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color: var(--wa-green);" id="stat-sent">0</div>
+      <div class="stat-label">Updates Sent</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color: #f59e0b;" id="stat-pending">0</div>
+      <div class="stat-label">Pending to Send</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" id="stat-maybe">0</div>
+      <div class="stat-label">Maybe / Tentative</div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-header">
+      <span>Update Dispatch Progress</span>
+      <span id="progress-text">0% (0 of 0 sent)</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-bar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Message Template & Controls -->
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+    <label style="font-weight: 700; font-size: 14px;">Message Template (Location &amp; Timing Updates)</label>
+    <div class="template-presets">
+      <button class="preset-btn active" onclick="selectPreset('full', this)">📌 Full Itinerary &amp; Eircode</button>
+      <button class="preset-btn" onclick="selectPreset('location', this)">📍 Location &amp; Parking</button>
+      <button class="preset-btn" onclick="selectPreset('annadanam', this)">🍲 Annadanam &amp; Count</button>
+    </div>
+  </div>
+
+  <textarea id="msg-template" oninput="updatePreview()"></textarea>
+  
+  <div class="template-hint">
+    <span>Variables: <code>{name}</code> = Guest Name &nbsp;|&nbsp; <code>{count}</code> = Confirmed Attendees &nbsp;|&nbsp; <code>{map_url}</code> = Google Maps</span>
+    <span style="color: var(--wa-dark); font-weight: 600;">💡 Formats automatically with bold markdown (*text*)</span>
+  </div>
+
+  <!-- Real-time Preview -->
+  <div class="preview-card">
+    <div class="preview-label">
+      <span>Live WhatsApp Message Preview (Sample: <strong id="preview-guest-name">Guest</strong>)</span>
+      <span style="color: var(--wa-dark); font-weight: 600;">WhatsApp Web / Mobile Preview</span>
+    </div>
+    <div class="wa-bubble" id="preview-bubble"></div>
+  </div>
+
+  <div class="mode-selector">
+    <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+      <span style="color: var(--text-secondary);">Open WhatsApp in:</span>
+      <label>
+        <input type="radio" name="target-mode" value="web" checked onchange="saveTargetMode()">
+        <strong>WhatsApp Web</strong> (Reuses single tab)
+      </label>
+      <label>
+        <input type="radio" name="target-mode" value="app" onchange="saveTargetMode()">
+        WhatsApp App / wa.me
+      </label>
+    </div>
+    
+    <button class="btn-next-unsent" onclick="sendNextUnsent()">
+      ▶️ Send Next Unsent Update
+    </button>
+  </div>
+</div>
+
+<!-- Search, Filter & Utility Row -->
+<div class="controls">
+  <input type="text" id="search-input" class="search-input" placeholder="Search attendee by name or phone number..." oninput="render()">
+  
+  <div class="filters">
+    <button class="filter-btn active" data-filter="confirmed" onclick="setFilter('confirmed', this)">Confirmed (<span id="btn-count-confirmed">0</span>)</button>
+    <button class="filter-btn" data-filter="pending" onclick="setFilter('pending', this)">Pending (<span id="btn-count-pending">0</span>)</button>
+    <button class="filter-btn" data-filter="sent" onclick="setFilter('sent', this)">Sent (<span id="btn-count-sent">0</span>)</button>
+    <button class="filter-btn" data-filter="all" onclick="setFilter('all', this)">All (<span id="btn-count-all">0</span>)</button>
+  </div>
+</div>
+
+<!-- Contact List -->
+<div id="contact-list" class="contact-list"></div>
+
+<script>
+  const EVENT_INFO = {
+    title: "Ayyappa Pooja & Padi Pooja 2027",
+    org: "Kerry Parivar Adhyatmika Samithi",
+    date: "Friday, 8th January 2027",
+    time: "6:30 PM Onwards",
+    venue: "Kielduff Community Centre, Co. Kerry (V92 K061)",
+    map_url: "https://maps.google.com/?q=Kielduff+Community+Centre+V92K061",
+    annadanam_time: "9:15 PM"
+  };
+
+  const PRESETS = {
+    full: `Namaskaram {name}! 🙏
+
+Swamiye Saranam Ayyappa! A gentle update regarding *Ayyappa Pooja & Padi Pooja* on *Friday, 8th January 2027 (6:30 PM Onwards)*.
+
+📍 *Venue:* Kielduff Community Centre, Co. Kerry
+📮 *Eircode:* V92 K061
+🗺️ *Google Maps:* {map_url}
+🚗 Free parking is available on-site.
+
+✨ *Program Schedule:*
+• 6:30 PM – Reception of Devotees & Deepa Prajwalanam
+• 6:45 PM – Ganapathi Pooja & Ayyappa Gayatri Japam
+• 7:15 PM – Ayyappa Bhajans
+• 8:15 PM – Padi Pooja
+• 9:00 PM – Deeparadhana & Harivarasanam
+• 9:15 PM – Mahaprasadam & Annadanam
+
+👥 *Confirmed Attendance:* {count}
+
+Looking forward to a blessed evening together!
+— Kerry Parivar Adhyatmika Samithi`,
+
+    location: `Namaskaram {name}! 🙏
+
+Event location details for *Ayyappa Pooja 2027* this *Friday, 8th Jan (6:30 PM)*:
+
+📍 *Venue:* Kielduff Community Centre, Co. Kerry
+📮 *Eircode:* V92 K061
+🗺️ *Google Maps:* {map_url}
+🚗 Free on-site parking available.
+
+Your party is listed for *{count}*. Looking forward to seeing you all!
+Swamiye Saranam Ayyappa! 🌸`,
+
+    annadanam: `Namaskaram {name}! 🙏
+
+Our Annadanam (Mahaprasadam) team is finalizing catering arrangements for the *Ayyappa Pooja* on *Friday, 8th Jan* at Kielduff Community Centre (Eircode: V92 K061).
+
+We currently have your attendance listed as *{count}*. If there are any changes to your party size, please let us know by replying here.
+
+📍 *Map:* {map_url}
+Thank you and see you on Friday! Swamiye Saranam Ayyappa! 🙏`
+  };
+
+  let contacts = [];
+  let currentFilter = 'confirmed';
+  let sentSet = new Set(JSON.parse(localStorage.getItem('kerry_wa_sent_set') || '[]'));
+  let currentPreset = 'full';
+
+  function initData() {
+    try {
+      const savedGuests = localStorage.getItem('kerry_guest_list');
+      if (savedGuests) {
+        contacts = JSON.parse(savedGuests);
+      }
+    } catch (e) {
+      contacts = [];
+    }
+
+    document.getElementById('msg-template').value = PRESETS.full;
+    updateStats();
+    updatePreview();
+    render();
+  }
+
+  function updateStats() {
+    const confirmed = contacts.filter(c => (c.status || '').toLowerCase() === 'yes');
+    const maybe = contacts.filter(c => (c.status || '').toLowerCase() === 'maybe');
+    const headcount = confirmed.reduce((acc, c) => acc + (parseInt(c.count, 10) || 1), 0);
+    const sentCount = Array.from(sentSet).length;
+    const pendingCount = Math.max(0, confirmed.length - sentCount);
+
+    document.getElementById('stat-confirmed-rsvps').innerText = confirmed.length;
+    document.getElementById('stat-headcount').innerText = headcount;
+    document.getElementById('stat-sent').innerText = sentCount;
+    document.getElementById('stat-pending').innerText = pendingCount;
+    document.getElementById('stat-maybe').innerText = maybe.length;
+
+    document.getElementById('btn-count-confirmed').innerText = confirmed.length;
+    document.getElementById('btn-count-pending').innerText = pendingCount;
+    document.getElementById('btn-count-sent').innerText = sentCount;
+    document.getElementById('btn-count-all').innerText = contacts.length;
+
+    const pct = confirmed.length > 0 ? Math.round((sentCount / confirmed.length) * 100) : 0;
+    document.getElementById('progress-bar').style.width = `${pct}%`;
+    document.getElementById('progress-text').innerText = `${pct}% (${sentCount} of ${confirmed.length} sent)`;
+  }
+
+  function selectPreset(presetKey, btn) {
+    currentPreset = presetKey;
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('msg-template').value = PRESETS[presetKey] || PRESETS.full;
+    updatePreview();
+  }
+
+  function updatePreview() {
+    const tpl = document.getElementById('msg-template').value;
+    const preview = tpl
+      .replace(/{name}/g, 'Anand')
+      .replace(/{count}/g, '3 people')
+      .replace(/{map_url}/g, EVENT_INFO.map_url);
+    document.getElementById('preview-bubble').innerText = preview;
+  }
+
+  function setFilter(filter, btn) {
+    currentFilter = filter;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+
+  function render() {
+    const search = document.getElementById('search-input').value.toLowerCase();
+    const container = document.getElementById('contact-list');
+
+    let list = contacts.filter(c => {
+      const n = (c.name || '').toLowerCase();
+      const p = (c.phone || '').toLowerCase();
+      return n.includes(search) || p.includes(search);
+    });
+
+    if (currentFilter === 'confirmed') {
+      list = list.filter(c => (c.status || '').toLowerCase() === 'yes');
+    } else if (currentFilter === 'pending') {
+      list = list.filter(c => (c.status || '').toLowerCase() === 'yes' && !sentSet.has(c.phone));
+    } else if (currentFilter === 'sent') {
+      list = list.filter(c => sentSet.has(c.phone));
+    }
+
+    if (list.length === 0) {
+      container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-secondary);">No contacts matching filter.</div>`;
+      return;
+    }
+
+    container.innerHTML = list.map(c => {
+      const isSent = sentSet.has(c.phone);
+      const cleanPhone = (c.phone || '').replace(/[^0-9]/g, '');
+      const tpl = document.getElementById('msg-template').value;
+      const countLabel = c.count === 1 ? '1 person' : `${c.count} people`;
+      const msg = tpl
+        .replace(/{name}/g, c.name || '')
+        .replace(/{count}/g, countLabel)
+        .replace(/{map_url}/g, EVENT_INFO.map_url);
+
+      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+
+      return `
+        <div class="contact-row status-${(c.status || 'yes').toLowerCase()} ${isSent ? 'is-sent' : ''}">
+          <div class="contact-info">
+            <div class="avatar">${(c.name || 'G')[0]}</div>
+            <div class="contact-details">
+              <div class="contact-name">
+                <span>${c.name}</span>
+                <span class="badge-headcount">${countLabel}</span>
+                ${isSent ? '<span class="badge-sent">✓ Sent</span>' : '<span class="badge-pending">Pending</span>'}
+              </div>
+              <div class="contact-phone">📱 ${c.phone || 'Not provided'}</div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            ${cleanPhone ? `<a href="${waUrl}" target="_blank" class="btn-wa" onclick="markSent('${c.phone}')">📲 Open WhatsApp</a>` : ''}
+            <button class="btn-toggle" onclick="toggleSent('${c.phone}')">${isSent ? 'Mark Unsent' : 'Mark Sent'}</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function markSent(phone) {
+    if (!phone) return;
+    sentSet.add(phone);
+    localStorage.setItem('kerry_wa_sent_set', JSON.stringify(Array.from(sentSet)));
+    updateStats();
+    render();
+  }
+
+  function toggleSent(phone) {
+    if (!phone) return;
+    if (sentSet.has(phone)) {
+      sentSet.delete(phone);
+    } else {
+      sentSet.add(phone);
+    }
+    localStorage.setItem('kerry_wa_sent_set', JSON.stringify(Array.from(sentSet)));
+    updateStats();
+    render();
+  }
+
+  window.addEventListener('DOMContentLoaded', initData);
+</script>
+</body>
+</html>
