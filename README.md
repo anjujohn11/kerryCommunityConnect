@@ -44,6 +44,10 @@ This project is connected to its own dedicated Supabase instance:
 - **Table Name:** `public.rsvps`
 - **Schema & RLS:** Defined in `supabase-setup.sql`
 
+## Deployment
+
+Hosted on Vercel at [kerryparivar.vercel.app](https://kerryparivar.vercel.app).
+
 ---
 
 ## Running Unit Tests
