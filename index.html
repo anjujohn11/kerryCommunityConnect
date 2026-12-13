@@ -1108,7 +1108,6 @@
       loadStorage();
       document.getElementById('cfgHostPhone').value = hostPhone;
       renderStatsAndGuests();
-      updateGroupInvitePreview();
 
       // Check for host/admin URL param
       const params = new URLSearchParams(window.location.search);
@@ -1405,38 +1404,6 @@
       a.click();
       document.body.removeChild(a);
       showToast("CSV downloaded!", "📥");
-    }
-
-    function getGroupInviteText() {
-      return `🕉️ *Kerry Parivar Adhyatmika Samithi cordially invites you!* 🕉️\n\n` +
-             `🌺 *AYYAPPA POOJA & PADI POOJA 2027*\n\n` +
-             `🗓️ *Date:* Friday, 8th January 2027\n` +
-             `⏰ *Time:* 6:30 PM Onwards\n` +
-             `📍 *Venue:* Kielduff Community Centre, Co. Kerry\n` +
-             `📮 *Eircode:* V92 K061\n` +
-             `🚗 *Free Parking on-site*\n\n` +
-             `💌 *Will You Be Joining Us?*\n` +
-             `Please submit your RSVP so our team can prepare for Annadanam (Mahaprasadam):\n` +
-             `${window.location.href}\n\n` +
-             `_All devotees and families are warmly welcome!_ 🙏✨\n` +
-             `Swamiye Saranam Ayyappa!`;
-    }
-
-    function updateGroupInvitePreview() {
-      const text = getGroupInviteText();
-      const el = document.getElementById('waGroupInvitePreview');
-      if (el) el.innerText = text;
-      const shareBtn = document.getElementById('btnShareGroupWA');
-      if (shareBtn) shareBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
-    }
-
-    function copyGroupInvite() {
-      const text = getGroupInviteText();
-      navigator.clipboard.writeText(text).then(() => {
-        showToast("Invite copied for WhatsApp groups! 📋", "✅");
-      }).catch(() => {
-        showToast("Invite text ready", "📋");
-      });
     }
 
     function openPosterModal() {
