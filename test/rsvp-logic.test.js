@@ -184,9 +184,11 @@ describe('3. Deduplication & Response Modification (getCleanedGuests)', () => {
     assert.equal(cleaned[0].count, 2);
   });
 
-  test('filters out test dummy entries', () => {
+  test('filters out test dummy entries and explicit test data without altering real attendance count', () => {
     const rawSubmissions = [
       { name: 'Test User', phone: '089 123 4567', status: 'yes', count: 2, created_at: '2026-12-01T00:00:00Z' },
+      { name: 'Test Data Sample', phone: '089 999 8888', status: 'yes', count: 5, created_at: '2026-12-01T00:00:00Z' },
+      { name: 'Dummy Guest', phone: '089 333 4444', status: 'yes', count: 4, is_test: true, created_at: '2026-12-01T00:00:00Z' },
       { name: 'Dummy', phone: '53766466464', status: 'yes', count: 1, created_at: '2026-12-01T00:00:00Z' },
       { name: 'Kishor', phone: '089 263 8379', status: 'yes', count: 4, created_at: '2026-12-02T00:00:00Z' }
     ];
@@ -194,6 +196,30 @@ describe('3. Deduplication & Response Modification (getCleanedGuests)', () => {
     const cleaned = getCleanedGuests(rawSubmissions);
     assert.equal(cleaned.length, 1);
     assert.equal(cleaned[0].name, 'Kishor');
+    assert.equal(cleaned[0].count, 4);
+
+    const stats = calculateStats(cleaned);
+    assert.equal(stats.totalHeadcount, 4, 'Real attendance count is preserved without test data inflation');
+  });
+
+  test('allows changing response multiple times before final save (latest status & count win without duplicate rows)', () => {
+    // Simulates user changing mind: 2 -> 3 -> 4 guests, then switching from Yes to Maybe, then finally back to Yes with 5 guests
+    const rawSubmissions = [
+      { name: 'Anand Nair', phone: '089 123 4567', status: 'yes', count: 2, created_at: '2026-12-01T10:00:00Z' },
+      { name: 'Anand Nair', phone: '089 123 4567', status: 'yes', count: 3, created_at: '2026-12-01T10:05:00Z' },
+      { name: 'Anand Nair', phone: '089 123 4567', status: 'maybe', count: 3, created_at: '2026-12-01T10:10:00Z' },
+      { name: 'Anand Nair', phone: '089 123 4567', status: 'yes', count: 5, created_at: '2026-12-01T10:15:00Z' }
+    ];
+
+    const cleaned = getCleanedGuests(rawSubmissions);
+    assert.equal(cleaned.length, 1, 'Never creates duplicate entries for the same attendee');
+    assert.equal(cleaned[0].name, 'Anand Nair');
+    assert.equal(cleaned[0].status, 'yes');
+    assert.equal(cleaned[0].count, 5, 'Final saved response must reflect latest party size');
+
+    const stats = calculateStats(cleaned);
+    assert.equal(stats.yesCount, 1);
+    assert.equal(stats.totalHeadcount, 5);
   });
 });
 

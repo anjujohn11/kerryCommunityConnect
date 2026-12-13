@@ -1,6 +1,6 @@
 # Kerry Parivar Adhyatmika Samithi — Ayyappa Pooja 2027 RSVP App
 
-A lightweight, mobile-first RSVP web application built for **Kerry Parivar Adhyatmika Samithi** for their **Ayyappa Pooja & Padi Pooja** event on **Friday, 8th January 2027 (6:30 PM onwards)** at **Kielduff Community Centre, Ballymacelligott, County Kerry (Eircode: V92 K061)**.
+A lightweight, mobile-first RSVP web application built for **Kerry Parivar Adhyatmika Samithi** for their **Ayyappa Pooja** event on **Friday, 8th January 2027 (6:30 PM onwards)** at **Kielduff Community Centre, Ballymacelligott, County Kerry (Eircode: V92 K061)**.
 
 ---
 
@@ -10,10 +10,10 @@ A lightweight, mobile-first RSVP web application built for **Kerry Parivar Adhya
 - **WhatsApp Integration:** Pre-fills personalized RSVP confirmation messages directly to Event Coordinator **Kishor (`089 263 8379`)**.
 - **Dual Poster Switcher:** Toggle dynamically between the *Deep Gold Temple Sanctum Theme* (`poster-dark.jpg`) and the *Traditional Padi Pooja Kerala Theme* (`poster-traditional.jpg`).
 - **Calendar & Maps Integration:** 1-tap Google Maps navigation to Kielduff Community Centre (Eircode: `V92 K061`) and 1-tap mobile calendar (`.ics`) download.
-- **Deduplication Engine:** Automatically resolves repeated submissions by the same user, updating their attendance status (e.g. Yes ➔ No) and recalculating headcount in real time.
+- **Deduplication & Multi-Submission Modification Engine:** Allows attendees to freely change their RSVP response or party size anytime; the database automatically updates their record without creating duplicate entries.
 - **Host Administration Dashboard:** Hidden PIN-protected panel (`?admin=2027`) to view guest lists, delete entries, and export clean CSV reports.
 - **WhatsApp Reminder & Dispatch Tool:** Includes `WhatsApp_Reminder_Dashboard.html` for broadcast dispatching to confirmed attendees with venue directions.
-- **Automated Unit Testing:** 18 native unit tests testing phone normalization, casing, deduplication, and statistical tallying (`npm test`).
+- **Automated Unit Testing:** 19 native unit tests testing phone normalization, casing, deduplication, response updates, and test data filtering (`npm test`).
 
 ---
 

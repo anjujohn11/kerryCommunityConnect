@@ -79,8 +79,8 @@ function getCleanedGuests(rawList) {
     const lowerN = cleanN.toLowerCase();
     const phoneDigits = (cleanP || "").replace(/\D/g, "");
 
-    // Filter out dummy test users
-    if (lowerN.includes("test user") || phoneDigits === "53766466464" || phoneDigits === "353870000000") {
+    // Filter out dummy test users and test data marked with is_test / name containing test
+    if (item.is_test || lowerN.includes("test user") || lowerN.includes("test data") || lowerN.startsWith("test ") || phoneDigits === "53766466464" || phoneDigits === "353870000000") {
       return;
     }
 
